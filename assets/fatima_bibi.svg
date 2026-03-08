@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#edf2f7"/>
+  <!-- Shoulders -->
+  <path d="M 100 350 C 100 230 140 200 200 200 C 260 200 300 230 300 350" fill="#4a5568"/>
+  <!-- Head/hijab base -->
+  <path d="M 130 220 C 120 100 150 40 200 40 C 250 40 280 100 270 220 C 260 250 200 270 200 270 C 200 270 140 250 130 220 Z" fill="#cbd5e0"/>
+  <!-- Face -->
+  <ellipse cx="200" cy="130" rx="45" ry="55" fill="#fbd38d"/>
+  <!-- Hijab inner fold -->
+  <path d="M 155 120 C 150 80 200 60 245 120 C 250 140 245 180 200 200 C 155 180 150 140 155 120 Z" fill="none" stroke="#a0aec0" stroke-width="4"/>
+</svg>

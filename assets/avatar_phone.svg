@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="40" fill="#fff0e6"/>
+  
+  <!-- Phone Body -->
+  <rect x="60" y="30" width="80" height="140" rx="16" fill="#2d3748"/>
+  
+  <!-- Screen -->
+  <rect x="66" y="36" width="68" height="128" rx="12" fill="#1a202c"/>
+  
+  <!-- Wallpaper/Accent -->
+  <path d="M66,100 L134,70 L134,164 C134,168.4 130.4,172 126,172 L74,172 C69.6,172 66,168.4 66,164 Z" fill="#FF7F50"/>
+  
+  <!-- Top notch/speaker -->
+  <rect x="85" y="42" width="30" height="6" rx="3" fill="#4a5568"/>
+  
+  <!-- Home indicator line -->
+  <rect x="85" y="156" width="30" height="4" rx="2" fill="#e2e8f0"/>
+</svg>

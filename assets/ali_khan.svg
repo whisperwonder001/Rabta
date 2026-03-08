@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#e2e8f0"/>
+  <!-- Body/Shirt -->
+  <path d="M 100 350 C 100 230 140 200 200 200 C 260 200 300 230 300 350" fill="#3182ce"/>
+  <!-- Neck -->
+  <rect x="180" y="140" width="40" height="70" fill="#fbd38d" rx="10"/>
+  <!-- Head -->
+  <circle cx="200" cy="110" r="55" fill="#fbd38d"/>
+  <circle cx="150" cy="110" r="10" fill="#fbd38d"/>
+  <circle cx="250" cy="110" r="10" fill="#fbd38d"/>
+  <!-- Hair -->
+  <path d="M 140 110 C 130 50 200 30 250 60 C 270 90 260 120 260 120 C 260 120 240 70 200 70 C 160 70 140 110 140 110 Z" fill="#4a271d"/>
+  <!-- Hair Top Details -->
+  <circle cx="200" cy="70" r="45" fill="#4a271d"/>
+  <circle cx="170" cy="80" r="30" fill="#4a271d"/>
+  <circle cx="230" cy="80" r="30" fill="#4a271d"/>
+</svg>

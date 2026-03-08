@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="40" fill="#e6f4ea"/>
+  
+  <!-- Top Handle -->
+  <path d="M75,45 C75,25 125,25 125,45" fill="none" stroke="#2d3748" stroke-width="12" stroke-linecap="round"/>
+  
+  <!-- Main Bag Body -->
+  <path d="M50,90 C50,45 150,45 150,90 L155,165 C155,180 145,185 130,185 L70,185 C55,185 45,180 45,165 Z" fill="#2A9D8F"/>
+  
+  <!-- Front Pocket -->
+  <rect x="65" y="115" width="70" height="55" rx="10" fill="#1f7a6f"/>
+  
+  <!-- Top Flap over zipper -->
+  <path d="M50,90 Q100,75 150,90" fill="none" stroke="#1f7a6f" stroke-width="6"/>
+  
+  <!-- Zipper Detail front pocket -->
+  <rect x="75" y="130" width="50" height="4" rx="2" fill="#cbd5e0"/>
+  
+  <!-- Straps peeking out sideways -->
+  <path d="M47,70 Q25,120 40,170" fill="none" stroke="#2d3748" stroke-width="10" stroke-linecap="round"/>
+  <path d="M153,70 Q175,120 160,170" fill="none" stroke="#2d3748" stroke-width="10" stroke-linecap="round"/>
+</svg>

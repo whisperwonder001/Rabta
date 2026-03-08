@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" rx="40" fill="#fff0e6"/>
+  <!-- Hair Base -->
+  <path d="M40,110 C40,10 160,10 160,110 C175,150 175,180 175,210 L25,210 C25,180 25,150 40,110 Z" fill="#cc5522"/>
+  <!-- Face -->
+  <circle cx="100" cy="75" r="40" fill="#FF7F50"/>
+  <!-- Dress/Body -->
+  <path d="M45,200 Q100,120 155,200 Z" fill="#FF7F50"/>
+</svg>

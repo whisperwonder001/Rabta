@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rabta - Community Search Network</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Leaflet CSS for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="light-mode">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand logo-link" data-route="home">
+                <div class="brand-logo-container">
+                    <i class="fa-solid fa-location-dot brand-icon-pin"></i>
+                    <i class="fa-solid fa-magnifying-glass brand-icon-glass" style="font-size: 0.7em;"></i>
+                </div>
+                <div style="display: flex; flex-direction: column; line-height: 1;">
+                    <span class="brand-text">Rabta</span>
+                    <span style="font-size: 0.65rem; font-weight: 400; color: var(--text-secondary);"
+                        data-i18n="footer_desc_short">Community Search Network</span>
+                </div>
+            </a>
+
+            <div class="nav-controls">
+                <div class="language-indicator">
+                    <span data-i18n="lang_en" style="cursor: pointer;"
+                        onclick="document.getElementById('lang-select').value='en'; document.getElementById('lang-select').dispatchEvent(new Event('change'))">English</span>
+                    /
+                    <span data-i18n="lang_ur" style="cursor: pointer;"
+                        onclick="document.getElementById('lang-select').value='ur'; document.getElementById('lang-select').dispatchEvent(new Event('change'))">اردو</span>
+                    <!-- Hidden select for actual logic -->
+                    <select id="lang-select" style="display:none;" aria-label="Select Language">
+                        <option value="en">English</option>
+                        <option value="ur">اردو</option>
+                        <option value="pa">پنجابی</option>
+                        <option value="sd">سنڌي</option>
+                        <option value="ps">پښتو</option>
+                        <option value="bal">Balochi</option>
+                    </select>
+                </div>
+
+                <div class="theme-switch-wrapper">
+                    <label class="theme-switch" for="theme-toggle">
+                        <input type="checkbox" id="theme-toggle" />
+                        <div class="slider round">
+                            <span class="slider-bg"></span>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="desktop-nav-links desktop-only" style="margin-left: 15px; display: flex; gap: 20px;">
+                    <a href="#" class="nav-link active" data-route="home"
+                        style="text-decoration: none; font-weight: 500; color: var(--text-primary); transition: color 0.2s;"
+                        data-i18n="nav_home">Home</a>
+                    <a href="#" class="nav-link" data-route="explore"
+                        style="text-decoration: none; font-weight: 500; color: var(--text-primary); transition: color 0.2s;"
+                        data-i18n="nav_explore">Explore</a>
+                    <a href="#" class="nav-link" data-route="report"
+                        style="text-decoration: none; font-weight: 500; color: var(--text-primary); transition: color 0.2s;"
+                        data-i18n="nav_report">Report</a>
+                    <a href="#" class="nav-link" data-route="about"
+                        style="text-decoration: none; font-weight: 500; color: var(--text-primary); transition: color 0.2s;"
+                        data-i18n="footer_about">About</a>
+                    <a href="#" class="nav-link" data-route="admin"
+                        style="text-decoration: none; font-weight: 500; color: var(--text-primary); transition: color 0.2s;"
+                        data-i18n="nav_admin">Admin</a>
+                </div>
+
+                <button id="mobile-menu-btn" class="icon-btn" aria-label="Menu"
+                    style="color: var(--primary-green); font-size: 1.4rem;">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile/Main Menu Form -->
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="#" class="nav-link active" data-route="home" data-i18n="nav_home">Home</a>
+            <a href="#" class="nav-link" data-route="explore" data-i18n="nav_explore">Explore</a>
+            <a href="#" class="nav-link" data-route="report" data-i18n="nav_report">Report</a>
+            <a href="#" class="nav-link" data-route="about" data-i18n="footer_about">About</a>
+            <a href="#" class="nav-link" data-route="admin" data-i18n="nav_admin">Admin</a>
+            <hr style="border-top: 1px solid var(--border-color); margin: 10px 0;">
+            <div style="padding: 10px 0;">
+                <label
+                    style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 5px; display: block;">Select
+                    Language:</label>
+                <select id="mobile-lang-select" class="form-control"
+                    onchange="document.getElementById('lang-select').value=this.value; document.getElementById('lang-select').dispatchEvent(new Event('change'))">
+                    <option value="en">English</option>
+                    <option value="ur">اردو (Urdu)</option>
+                    <option value="pa">پنجابی (Punjabi)</option>
+                    <option value="sd">سنڌي (Sindhi)</option>
+                    <option value="ps">پښتو (Pashto)</option>
+                    <option value="bal">Balochi</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area (Dynamic) -->
+    <main id="app-content" style="flex: 1; display: flex; flex-direction: column; align-items: center; width: 100%;">
+        <!-- Views will be injected here -->
+    </main>
+
+    <!-- Modern, styled Footer -->
+    <footer
+        style="background-color: var(--input-bg); border-top: 1px solid var(--border-color); box-shadow: 0 -4px 20px rgba(0,0,0,0.03); padding: 50px 20px 20px; font-size: 0.95rem; margin-top: auto; width: 100%; position: relative; z-index: 10;">
+        <div
+            style="max-width: 1100px; margin: 0 auto; display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 40px; margin-bottom: 40px;">
+            <!-- Brand Info -->
+            <div style="flex: 1; min-width: 250px;">
+                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+                    <div class="brand-logo-container">
+                        <i class="fa-solid fa-location-dot brand-icon-pin"></i>
+                        <i class="fa-solid fa-magnifying-glass brand-icon-glass" style="font-size: 0.7em;"></i>
+                    </div>
+                    <div style="display: flex; flex-direction: column; line-height: 1;">
+                        <span class="brand-text">Rabta</span>
+                    </div>
+                </div>
+                <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 25px;"
+                    data-i18n="footer_desc_short">Community Search Network</p>
+                <div style="display: flex; gap: 15px;">
+                    <a href="#"
+                        style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #1877F2; color: white; font-size: 1.2rem; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 4px 10px rgba(24, 119, 242, 0.3);"
+                        onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 6px 15px rgba(24, 119, 242, 0.5)'"
+                        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 10px rgba(24, 119, 242, 0.3)'"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"
+                        style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: white; font-size: 1.2rem; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 4px 10px rgba(220, 39, 67, 0.3);"
+                        onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 6px 15px rgba(220, 39, 67, 0.5)'"
+                        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 10px rgba(220, 39, 67, 0.3)'"><i
+                            class="fa-brands fa-instagram"></i></a>
+                    <a href="#"
+                        style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #000000; color: white; font-size: 1.2rem; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);"
+                        onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 6px 15px rgba(0, 0, 0, 0.5)'"
+                        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 10px rgba(0, 0, 0, 0.3)'"><i
+                            class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#"
+                        style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #E60023; color: white; font-size: 1.2rem; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 4px 10px rgba(230, 0, 35, 0.3);"
+                        onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 6px 15px rgba(230, 0, 35, 0.5)'"
+                        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 10px rgba(230, 0, 35, 0.3)'"><i
+                            class="fa-brands fa-pinterest-p"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div style="flex: 1; min-width: 150px;">
+                <h4
+                    style="color: var(--text-primary); font-weight: 600; margin-bottom: 20px; font-size: 1.1rem; position: relative; display: inline-block;">
+                    <span data-i18n="quick_links">Quick Links</span>
+                    <span
+                        style="position: absolute; bottom: -6px; left: 0; width: 30px; height: 2px; background-color: var(--primary-green);"></span>
+                </h4>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <a href="#" data-route="home"
+                        style="color: var(--text-secondary); text-decoration: none; transition: all 0.3s; display: inline-block;"
+                        onmouseover="this.style.color='var(--primary-green)'; this.style.transform='translateX(5px)'"
+                        onmouseout="this.style.color='var(--text-secondary)'; this.style.transform='translateX(0)'"
+                        data-i18n="nav_home">Home</a>
+                    <a href="#" data-route="explore"
+                        style="color: var(--text-secondary); text-decoration: none; transition: all 0.3s; display: inline-block;"
+                        onmouseover="this.style.color='var(--primary-green)'; this.style.transform='translateX(5px)'"
+                        onmouseout="this.style.color='var(--text-secondary)'; this.style.transform='translateX(0)'"
+                        data-i18n="nav_explore">Explore</a>
+                    <a href="#" data-route="about"
+                        style="color: var(--text-secondary); text-decoration: none; transition: all 0.3s; display: inline-block;"
+                        onmouseover="this.style.color='var(--primary-green)'; this.style.transform='translateX(5px)'"
+                        onmouseout="this.style.color='var(--text-secondary)'; this.style.transform='translateX(0)'"
+                        data-i18n="footer_about">About</a>
+                    <a href="#" data-route="report"
+                        style="color: var(--text-secondary); text-decoration: none; transition: all 0.3s; display: inline-block;"
+                        onmouseover="this.style.color='var(--primary-green)'; this.style.transform='translateX(5px)'"
+                        onmouseout="this.style.color='var(--text-secondary)'; this.style.transform='translateX(0)'"
+                        data-i18n="nav_report">Report</a>
+                </div>
+            </div>
+
+            <!-- Emergency Contacts -->
+            <div style="flex: 1; min-width: 200px;">
+                <h4
+                    style="color: var(--text-primary); font-weight: 600; margin-bottom: 20px; font-size: 1.1rem; position: relative; display: inline-block;">
+                    <span data-i18n="emergency_contacts">Emergency Contacts</span>
+                    <span
+                        style="position: absolute; bottom: -6px; left: 0; width: 30px; height: 2px; background-color: var(--primary-green);"></span>
+                </h4>
+                <div style="display: flex; flex-direction: column; gap: 12px; color: var(--text-secondary);">
+                    <a href="tel:115"
+                        style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; transition: opacity 0.2s;"
+                        onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                        <div
+                            style="width: 32px; height: 32px; border-radius: 50%; background-color: rgba(41, 141, 90, 0.1); display: flex; align-items: center; justify-content: center; color: var(--primary-green);">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <span><span data-i18n="call_edhi">Call Edhi</span>: <strong
+                                style="color: var(--text-primary);">115</strong></span>
+                    </a>
+                    <a href="tel:1020"
+                        style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; transition: opacity 0.2s;"
+                        onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                        <div
+                            style="width: 32px; height: 32px; border-radius: 50%; background-color: rgba(41, 141, 90, 0.1); display: flex; align-items: center; justify-content: center; color: var(--primary-green);">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <span><span data-i18n="call_chhipa">Call Chhipa</span>: <strong
+                                style="color: var(--text-primary);">1020</strong></span>
+                    </a>
+                    <a href="tel:15"
+                        style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; transition: opacity 0.2s;"
+                        onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+                        <div
+                            style="width: 32px; height: 32px; border-radius: 50%; background-color: rgba(41, 141, 90, 0.1); display: flex; align-items: center; justify-content: center; color: var(--primary-green);">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <span><span data-i18n="call_police">Call Police 15</span></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div
+            style="border-top: 1px solid var(--border-color); padding-top: 25px; text-align: center; color: var(--text-secondary); font-size: 0.9rem; display: flex; flex-direction: column; align-items: center; gap: 10px;">
+            <div>
+                &copy; <span id="year"></span> Rabta. <span data-i18n="all_rights_reserved">All rights
+                    reserved.</span>
+            </div>
+        </div>
+        <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/views/home.js"></script>
+    <script src="js/views/report.js"></script>
+    <script src="js/views/explore.js"></script>
+    <script src="js/views/admin.js"></script>
+    <script src="js/views/about.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
